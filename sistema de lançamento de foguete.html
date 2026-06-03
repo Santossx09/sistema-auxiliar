@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Auxiliar de Partida de Foguete</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-color: #0b132b;
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+.container{
+    max-width: 500px;
+    margin: auto;
+    background-color: #1c2541;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 50px;
+}
+
+input{
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+}
+
+button{
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#login{
+    display: block;
+}
+
+#home{
+    display: none;
+}
+
+.status{
+    font-size: 22px;
+    margin: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div id="login" class="container">
+
+    <h1>Sistema Auxiliar de Partida de Foguete</h1>
+
+    <h2>Login</h2>
+
+    <input type="text" id="usuario" placeholder="Usuário">
+
+    <input type="password" id="senha" placeholder="Senha">
+
+    <br>
+
+    <button onclick="entrar()">Entrar</button>
+
+</div>
+
+<div id="home" class="container">
+
+    <h1>Painel de Controle</h1>
+
+    <div class="status" id="status">
+        Aguardando autorização
+    </div>
+
+    <button onclick="iniciarSequencia()">
+        Iniciar Lançamento
+    </button>
+
+    <button onclick="abortarMissao()">
+        Abortar Missão
+    </button>
+
+    <button onclick="sair()">
+        Sair
+    </button>
+
+</div>
+
+<script>
+
+function entrar(){
+
+    let usuario = document.getElementById("usuario").value;
+    let senha = document.getElementById("senha").value;
+
+    if(usuario === "admin" && senha === "1234"){
+
+        document.getElementById("login").style.display = "none";
+        document.getElementById("home").style.display = "block";
+
+    }else{
+
+        alert("Usuário ou senha incorretos!");
+
+    }
+
+}
+
+function iniciarSequencia(){
+
+    document.getElementById("status").innerHTML =
+    "Sequência iniciada...";
+
+    setTimeout(function(){
+
+        document.getElementById("status").innerHTML =
+        "Motores ativados";
+
+    },2000);
+
+    setTimeout(function(){
+
+        document.getElementById("status").innerHTML =
+        "Foguete lançado com sucesso! 🚀";
+
+    },5000);
+
+}
+
+function abortarMissao(){
+
+    document.getElementById("status").innerHTML =
+    "MISSÃO ABORTADA ❌";
+
+}
+
+function sair(){
+
+    document.getElementById("home").style.display = "none";
+    document.getElementById("login").style.display = "block";
+
+    document.getElementById("usuario").value = "";
+    document.getElementById("senha").value = "";
+
+    document.getElementById("status").innerHTML =
+    "Aguardando autorização";
+
+}
+
+</script>
+
+</body>
+</html>
